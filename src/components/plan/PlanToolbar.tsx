@@ -52,7 +52,7 @@ export default function PlanToolbar({ lots, visible, view, hasPlan, onToggle, on
               if (event.key === 'Enter' && results[0]) pick(results[0])
               if (event.key === 'Escape') setOpen(false)
             }}
-            className="h-12 w-full rounded-full border border-line bg-snow pl-11 pr-4 text-base outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10 sm:text-sm"
+            className="h-12 w-full rounded-md border border-line bg-snow pl-11 pr-4 text-base outline-none transition focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10 sm:text-sm"
           />
           {open && query.trim() !== '' && (
             <ul id={listId} role="listbox" aria-label="Lotes encontrados" className="absolute inset-x-0 top-full z-40 mt-2 max-h-72 overflow-y-auto rounded-2xl border border-line bg-white py-1 shadow-lift">
@@ -79,14 +79,14 @@ export default function PlanToolbar({ lots, visible, view, hasPlan, onToggle, on
         </div>
 
         {hasPlan && (
-          <div role="group" aria-label="Forma de ver los lotes" className="flex shrink-0 rounded-full bg-snow p-1 ring-1 ring-line">
+          <div role="group" aria-label="Forma de ver los lotes" className="flex shrink-0 rounded-md bg-snow p-1 ring-1 ring-line">
             {(
               [
                 ['plano', 'Plano', Map],
                 ['lista', 'Lista', Rows3],
               ] as const
             ).map(([value, label, Icon]) => (
-              <button key={value} type="button" aria-pressed={view === value} onClick={() => onView(value)} className={`flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-bold transition ${view === value ? 'bg-navy text-white shadow-soft' : 'text-muted hover:text-navy'}`}>
+              <button key={value} type="button" aria-pressed={view === value} onClick={() => onView(value)} className={`flex h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-md px-5 text-sm font-bold transition ${view === value ? 'bg-navy text-white shadow-soft' : 'text-muted hover:text-navy'}`}>
                 <Icon size={16} />
                 {label}
               </button>
@@ -99,7 +99,7 @@ export default function PlanToolbar({ lots, visible, view, hasPlan, onToggle, on
         {STATUS_ORDER.map((status) => {
           const active = visible.has(status)
           return (
-            <button key={status} type="button" aria-pressed={active} onClick={() => onToggle(status)} className={`flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold transition ${active ? 'border-line bg-white text-navy shadow-xs' : 'border-dashed border-line bg-snow text-muted/60'}`}>
+            <button key={status} type="button" aria-pressed={active} onClick={() => onToggle(status)} className={`flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-md border px-4 text-sm font-semibold transition ${active ? 'border-line bg-white text-navy shadow-xs' : 'border-dashed border-line bg-snow text-muted/60'}`}>
               <span className="h-3 w-3 rounded-full border" style={{ backgroundColor: active ? STATUS_STYLES[status].fill : 'transparent', borderColor: STATUS_STYLES[status].stroke }} />
               {STATUS_STYLES[status].label}
               <span className="text-xs font-extrabold text-muted">{counts[status]}</span>

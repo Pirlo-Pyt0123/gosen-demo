@@ -2,7 +2,6 @@ import { ExternalLink, HelpCircle, LogOut, Map, RotateCcw, Settings, ShieldCheck
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Logo, Mark } from '../components/Logo'
-import { Ribbons } from '../components/Ribbons'
 import { resetContent } from '../content'
 
 const LINKS = [
@@ -17,11 +16,11 @@ const SESSION = 'gosen-demo-admin'
 /** Entrada simulada: no hay cuentas ni contraseñas, solo un botón. */
 function Login({ onEnter }: { onEnter: () => void }) {
   return (
-    <main className="relative isolate grid min-h-dvh place-items-center overflow-hidden bg-linear-to-br from-navy to-navy-950 p-5">
-      <Ribbons className="-right-6 -top-6 -z-10 h-72 w-72 sm:h-[480px] sm:w-[480px]" />
-      <Ribbons className="-bottom-6 -left-6 -z-10 h-64 w-64 rotate-180 sm:h-[420px] sm:w-[420px]" />
-      <div className="rise w-full max-w-sm rounded-[2rem] bg-white p-8 text-center shadow-lift">
-        <Mark className="spin-slow mx-auto h-20 w-20" />
+    <main className="relative isolate grid min-h-dvh place-items-center bg-navy-950 p-5">
+      <img src="img/noche.webp" alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-navy-950/75" />
+      <div className="rise w-full max-w-sm rounded-xl bg-white p-8 text-center shadow-lift">
+        <Mark className="mx-auto h-16 w-16" />
         <h1 className="mt-5 text-2xl font-extrabold text-navy">Panel de administración</h1>
         <p className="mt-2 text-sm text-muted">Desde aquí se cambia lo que ve el visitante. En esta demo los cambios quedan solo en este navegador.</p>
         <button type="button" onClick={onEnter} className="btn btn-red mt-7 h-13 w-full text-base">

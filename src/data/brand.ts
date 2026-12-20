@@ -6,6 +6,7 @@ export interface Brand {
   heroHighlight: string
   heroEnd: string
   heroText: string
+  heroImage: string
   whatsapp: string
   phoneLabel: string
   email: string
@@ -26,6 +27,7 @@ export const BRAND: Brand = {
   heroHighlight: 'propio',
   heroEnd: 'más cerca de lo que piensas.',
   heroText: 'Recorre el plano de cada proyecto, mira qué lotes están libres y conversa con un asesor. Sin registrarte y sin vueltas.',
+  heroImage: 'img/portada.webp',
   whatsapp: '',
   phoneLabel: '+591 7XX XXXXX',
   email: 'contacto@ejemplo.com',
@@ -33,4 +35,4 @@ export const BRAND: Brand = {
   schedule: 'Lunes a sábado · 08:30 a 18:30',
 }
 
-export const DEMO_NOTICE = 'Propuesta de demostración: proyectos, precios y asesores son de ejemplo.'
+export const DEMO_NOTICE = 'Propuesta de demostración: proyectos, precios, asesores y fotografías son de ejemplo.'

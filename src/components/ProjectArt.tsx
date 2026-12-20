@@ -4,7 +4,6 @@ import type { Lot, Project } from '../types'
 interface ProjectArtProps {
   project: Project
   className?: string
-  animated?: boolean
 }
 
 const COLUMN = 46
@@ -20,11 +19,8 @@ function schematic(lots: Lot[]) {
   }
 }
 
-/** Dibujo del proyecto coloreado por estado; sirve de portada en tarjetas y en el inicio. */
-export function ProjectArt({ project, className = '', animated = false }: ProjectArtProps) {
-  const delay = (index: number) => (animated ? { animationDelay: `${300 + index * 28}ms` } : undefined)
-  const animation = animated ? 'lot-in' : undefined
-
+/** Dibujo del proyecto coloreado por estado; sirve de portada cuando no hay foto. */
+export function ProjectArt({ project, className = '' }: ProjectArtProps) {
   if (project.plan) {
     return (
       <svg viewBox={project.plan.viewBox} className={className} aria-hidden="true">
@@ -33,11 +29,9 @@ export function ProjectArt({ project, className = '', animated = false }: Projec
           <polygon key={area.kind} points={area.points} fill={area.kind === 'green' ? '#bfe0c6' : '#f1f4f9'} />
         ))}
         <circle cx={project.plan.roundabout.x} cy={project.plan.roundabout.y} r={project.plan.roundabout.r} fill="#bfe0c6" stroke="#d8e1ee" strokeWidth="44" />
-        {project.lots.map((lot, index) => (
+        {project.lots.map((lot) => (
           <polygon
             key={lot.code}
-            className={animation}
-            style={delay(index)}
             points={lot.points?.map((point) => point.join(',')).join(' ')}
             fill={STATUS_STYLES[lot.status].fill}
             stroke="#fff"
@@ -54,8 +48,8 @@ export function ProjectArt({ project, className = '', animated = false }: Projec
   const { viewBox, cells } = schematic(project.lots)
   return (
     <svg viewBox={viewBox} className={className} aria-hidden="true">
-      {cells.map(({ lot, x, y }, index) => (
-        <rect key={lot.code} className={animation} style={delay(index)} x={x} y={y} width={COLUMN - 4} height={ROW} rx="7" fill={STATUS_STYLES[lot.status].fill} />
+      {cells.map(({ lot, x, y }) => (
+        <rect key={lot.code} x={x} y={y} width={COLUMN - 4} height={ROW} rx="7" fill={STATUS_STYLES[lot.status].fill} />
       ))}
     </svg>
   )

@@ -36,7 +36,7 @@ export default function LotList({ lots, visible, selectedCode, onSelect }: LotLi
                       <span className="absolute inset-y-0 left-0 w-1.5" style={{ backgroundColor: style.fill }} />
                       <span className="flex items-center justify-between gap-2">
                         <span className="font-display text-xl font-extrabold text-navy">{lot.code}</span>
-                        <span className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold" style={{ backgroundColor: style.fill, color: style.text }}>
+                        <span className="rounded-md px-2.5 py-0.5 text-[11px] font-extrabold" style={{ backgroundColor: style.fill, color: style.text }}>
                           {style.label}
                         </span>
                       </span>

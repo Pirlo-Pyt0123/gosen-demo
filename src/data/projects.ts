@@ -33,6 +33,7 @@ function makeLots(blocks: { code: string; count: number; area: number; m2: numbe
 export const PROJECTS: Project[] = [
   {
     id: 'mirador-del-sol',
+    image: 'img/barrio.webp',
     name: 'Mirador del Sol',
     zone: 'Zona norte',
     summary: 'Barrio planificado con áreas verdes y avenida principal.',
@@ -46,6 +47,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'valle-azul',
+    image: 'img/valle.webp',
     name: 'Valle Azul',
     zone: 'Zona sur',
     summary: 'Terrenos amplios para construir con calma.',
@@ -64,6 +66,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'jardines-de-gosen',
+    image: 'img/casa.webp',
     name: 'Jardines de Gosén',
     zone: 'Zona este',
     summary: 'El proyecto ideal para tu primer terreno.',

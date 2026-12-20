@@ -5,7 +5,7 @@ import { ProjectArt } from '../components/ProjectArt'
 import { newId, removeProject, saveProject, useContent } from '../content'
 import { projectFigures } from '../lib/lots'
 import type { Project } from '../types'
-import { DeleteButton, Drawer, Field, INPUT, PageTitle, PlanButton, TEXTAREA } from './ui'
+import { DeleteButton, Drawer, Field, ImageField, INPUT, PageTitle, PlanButton, TEXTAREA } from './ui'
 
 const emptyProject = (): Project => ({ id: newId('proyecto'), name: '', zone: '', summary: '', description: '', features: ['Plan en cuotas'], initialFrom: 10, months: 36, lots: [] })
 
@@ -21,6 +21,7 @@ function ProjectForm({ project, onClose }: { project: Project; onClose: () => vo
 
   return (
     <Drawer title={project.name ? 'Editar proyecto' : 'Nuevo proyecto'} onClose={onClose} onSubmit={submit}>
+      <ImageField label="Foto de portada" value={draft.image} onChange={(image) => change({ image: image })} />
       <Field label="Nombre">
         <input required className={INPUT} value={draft.name} onChange={(event) => change({ name: event.target.value })} />
       </Field>
@@ -77,8 +78,8 @@ export default function Projects() {
           const figures = projectFigures(project)
           return (
             <li key={project.id} className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
-              <div className={`relative h-40 bg-linear-to-br from-sky-soft to-white ${project.hidden ? 'opacity-45 grayscale' : ''}`}>
-                <ProjectArt project={project} className="absolute inset-0 h-full w-full p-4" />
+              <div className={`relative h-40 overflow-hidden bg-snow ${project.hidden ? 'opacity-45 grayscale' : ''}`}>
+                {project.image ? <img src={project.image} alt="" className="h-full w-full object-cover" /> : <ProjectArt project={project} className="absolute inset-0 h-full w-full p-4" />}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h2 className="text-xl font-bold text-navy">{project.name}</h2>

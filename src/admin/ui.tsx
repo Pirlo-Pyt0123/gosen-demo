@@ -1,4 +1,4 @@
-import { Map, Trash2, X } from 'lucide-react'
+import { ImageUp, Map, Trash2, X } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { STATUS_STYLES } from '../lib/lots'
 import type { LotStatus } from '../types'
@@ -24,6 +24,50 @@ export function PageTitle({ title, text, action }: { title: string; text: string
         <p className="mt-1 text-sm text-muted">{text}</p>
       </div>
       {action}
+    </div>
+  )
+}
+
+/** La foto se achica antes de guardarse, para que quepa en el navegador. */
+async function shrink(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file)
+  const scale = Math.min(1, 1400 / bitmap.width)
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bitmap.width * scale)
+  canvas.height = Math.round(bitmap.height * scale)
+  canvas.getContext('2d')?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  return canvas.toDataURL('image/jpeg', 0.72)
+}
+
+export function ImageField({ label, value, onChange }: { label: string; value?: string; onChange: (value: string) => void }) {
+  const [error, setError] = useState('')
+  const pick = async (file?: File) => {
+    if (!file) return
+    try {
+      onChange(await shrink(file))
+      setError('')
+    } catch {
+      setError('No se pudo leer esa imagen. Prueba con un JPG o PNG.')
+    }
+  }
+
+  return (
+    <div>
+      <span className="mb-1.5 block text-xs font-bold text-muted">{label}</span>
+      {value && <img src={value} alt="" className="mb-2 h-36 w-full rounded-lg object-cover" />}
+      <div className="flex gap-2">
+        <label className="btn btn-line flex-1 focus-within:outline-2 focus-within:outline-blue">
+          <ImageUp size={17} />
+          {value ? 'Cambiar foto' : 'Subir foto'}
+          <input type="file" accept="image/*" className="sr-only" onChange={(event) => pick(event.target.files?.[0])} />
+        </label>
+        {value && (
+          <button type="button" onClick={() => onChange('')} className="btn btn-line">
+            Quitar
+          </button>
+        )}
+      </div>
+      {error && <p role="alert" className="mt-2 text-sm font-semibold text-red">{error}</p>}
     </div>
   )
 }

@@ -31,3 +31,9 @@ todos los visitantes los vean hace falta un backend. "Reiniciar demo" vuelve al 
 | Colores | `src/index.css` |
 
 Con el número de WhatsApp vacío se abre WhatsApp con el mensaje escrito y la persona elige el contacto.
+
+## Fotografías
+
+`public/img/` son fotos de [Unsplash](https://unsplash.com/license) (uso libre), solo de referencia.
+Antes de usar el sitio de verdad, cambiarlas por fotos propias de los proyectos: la de portada
+y la de cada proyecto se suben desde el panel.

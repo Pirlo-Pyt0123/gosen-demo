@@ -1,58 +1,42 @@
-import { ArrowUpRight, Map, MapPin, Rows3 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { formatArea, formatBob } from '../lib/format'
+import { formatBob } from '../lib/format'
 import { projectFigures } from '../lib/lots'
-import { useReveal } from '../lib/use-reveal'
 import type { Project } from '../types'
 import { ProjectArt } from './ProjectArt'
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const reveal = useReveal<HTMLDivElement>()
+export function ProjectCard({ project }: { project: Project }) {
   const figures = projectFigures(project)
 
   return (
-    <div ref={reveal} className="reveal h-full" style={{ transitionDelay: `${index * 110}ms` }}>
-      <Link
-        to={`/proyectos/${project.id}`}
-        className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft transition duration-300 hover:-translate-y-1.5 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
-      >
-        <div className="relative h-56 overflow-hidden bg-linear-to-br from-sky-soft via-snow to-white">
-          <ProjectArt project={project} className="absolute inset-0 h-full w-full p-6 transition duration-500 group-hover:scale-105" />
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold text-navy shadow-soft backdrop-blur">
-            {project.plan ? <Map size={14} className="text-red" /> : <Rows3 size={14} className="text-red" />}
-            {project.plan ? 'Plano interactivo' : 'Lista de lotes'}
-          </span>
-        </div>
+    <Link to={`/proyectos/${project.id}`} className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-snow">
+        {project.image ? (
+          <img src={project.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        ) : (
+          <ProjectArt project={project} className="h-full w-full p-6" />
+        )}
+        {project.plan && <span className="absolute left-0 top-4 bg-navy px-3 py-1.5 text-xs font-bold text-white">Plano interactivo</span>}
+      </div>
 
-        <div className="flex flex-1 flex-col p-6">
-          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted">
-            <MapPin size={14} className="text-blue" />
-            {project.zone}
-          </p>
-          <h3 className="mt-2 text-2xl font-bold text-navy">{project.name}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
+      <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-muted">{project.zone}</p>
+      <h3 className="mt-1.5 text-2xl font-bold text-navy group-hover:text-blue">{project.name}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
 
-          <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
-            <div>
-              <dt className="text-xs text-muted">Disponibles</dt>
-              <dd className="font-display text-xl font-bold text-blue">
-                {figures.available} <span className="text-sm font-semibold text-muted">de {figures.total}</span>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs text-muted">{figures.areaFrom ? `Desde ${formatArea(figures.areaFrom)}` : 'Precio'}</dt>
-              <dd className="font-display text-xl font-bold text-navy">{figures.priceFrom ? formatBob(figures.priceFrom) : figures.total ? 'Agotado' : 'Próximamente'}</dd>
-            </div>
-          </dl>
-
-          <span className="mt-auto flex items-center justify-between pt-6 text-sm font-bold text-red">
-            Ver lotes
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-red-soft transition group-hover:bg-red group-hover:text-white">
-              <ArrowUpRight size={18} />
+      <div className="mt-auto pt-5">
+        <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
+          <p className="text-sm text-muted">
+            <span className="block">
+              {figures.available} de {figures.total} disponibles
             </span>
+            <span className="font-display text-xl font-bold text-navy">{figures.priceFrom ? `Desde ${formatBob(figures.priceFrom)}` : figures.total ? 'Agotado' : 'Próximamente'}</span>
+          </p>
+          <span className="flex items-center gap-1.5 pb-0.5 text-sm font-bold text-red">
+            Ver lotes
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </span>
         </div>
-      </Link>
-    </div>
+      </div>
+    </Link>
   )
 }

@@ -19,7 +19,7 @@ export interface Content {
 
 const seed = (): Content => ({ brand: BRAND, advisors: ADVISORS, faqs: FAQS, projects: PROJECTS })
 
-const KEY = 'gosen-demo-content-v1'
+const KEY = 'gosen-demo-content-v2'
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((listener) => listener())
 
@@ -40,7 +40,7 @@ function set(patch: Partial<Content>) {
   try {
     localStorage.setItem(KEY, JSON.stringify(content))
   } catch {
-    // Ídem.
+    window.alert('No queda espacio en este navegador: el cambio se perderá al recargar.')
   }
   notify()
 }

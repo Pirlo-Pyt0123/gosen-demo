@@ -12,7 +12,7 @@ const SIDES: [BoundarySide, string][] = [
   ['west', 'Oeste'],
 ]
 
-const ICON = 'grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-snow text-muted transition hover:bg-line hover:text-navy'
+const ICON = 'grid h-10 w-10 cursor-pointer place-items-center rounded-md bg-snow text-muted transition hover:bg-line hover:text-navy'
 
 interface LotSheetProps {
   project: Project
@@ -57,11 +57,11 @@ export default function LotSheet({ project, lot, floating, onClose, onSeeAvailab
       aria-label={`Datos del lote ${lot.code}`}
       className={`${floating ? 'lg:top-20' : 'lg:absolute lg:top-0'} rise fixed inset-x-0 bottom-0 z-40 flex max-h-[70dvh] flex-col rounded-t-3xl bg-white shadow-[0_-12px_40px_rgb(11_50_106/0.22)] lg:inset-x-auto lg:right-0 lg:max-h-none lg:w-[380px] lg:rounded-none lg:border-l lg:border-line lg:shadow-[-12px_0_40px_rgb(11_50_106/0.12)]`}
     >
-      <div className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-line lg:hidden" aria-hidden="true" />
+      <div className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-md bg-line lg:hidden" aria-hidden="true" />
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-3 lg:pt-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="inline-flex rounded-full px-3 py-1 text-xs font-extrabold" style={{ backgroundColor: style.fill, color: style.text }}>
+            <p className="inline-flex rounded-md px-3 py-1 text-xs font-extrabold" style={{ backgroundColor: style.fill, color: style.text }}>
               {style.label}
             </p>
             <h2 className="mt-2 text-3xl font-extrabold text-navy">Lote {lot.code}</h2>

@@ -36,6 +36,8 @@ export interface Project {
   months: number
   lots: Lot[]
   plan?: PlanDrawing
+  /** Foto de portada: ruta dentro de `public/` o imagen subida desde el panel. */
+  image?: string
   /** Oculto: no aparece en el sitio público. */
   hidden?: boolean
 }

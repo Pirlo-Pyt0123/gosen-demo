@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, MapPin, MessageCircle } from 'lucide-react'
+import { ArrowLeft, Check, MessageCircle } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { useContact } from '../components/contact-context'
@@ -97,45 +97,49 @@ function ProjectView({ project }: { project: Project }) {
 
   return (
     <>
-      <section className="border-b border-line bg-linear-to-b from-snow to-white">
-        <div className="shell rise grid gap-8 py-9 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+      <section className="relative isolate flex min-h-64 items-end bg-navy-950 sm:min-h-80">
+        {project.image && <img src={project.image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />}
+        <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy-950/90 via-navy-950/45 to-navy-950/30" />
+        <div className="shell rise pb-8 pt-10">
+          <Link to="/proyectos" className="inline-flex items-center gap-2 text-sm font-bold text-white/85 transition hover:text-white">
+            <ArrowLeft size={16} />
+            Todos los proyectos
+          </Link>
+          <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-white/80">{project.zone}</p>
+          <h1 className="mt-1 text-4xl font-bold text-white sm:text-5xl">{project.name}</h1>
+        </div>
+      </section>
+
+      <section className="border-b border-line">
+        <div className="shell grid gap-8 py-8 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
           <div>
-            <Link to="/proyectos" className="inline-flex items-center gap-2 text-sm font-bold text-blue transition hover:text-red">
-              <ArrowLeft size={16} />
-              Todos los proyectos
-            </Link>
-            <p className="mt-5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-muted">
-              <MapPin size={14} className="text-red" />
-              {project.zone}
-            </p>
-            <h1 className="mt-2 text-4xl font-extrabold text-navy sm:text-5xl">{project.name}</h1>
-            <p className="mt-3 max-w-2xl leading-relaxed text-muted">{project.description}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <p className="max-w-2xl leading-relaxed text-muted">{project.description}</p>
+            <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
               {project.features.map((feature) => (
-                <li key={feature} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-bold text-navy">
-                  <Check size={13} strokeWidth={3} className="text-red" />
+                <li key={feature} className="inline-flex items-center gap-2 text-sm font-semibold text-navy">
+                  <Check size={15} strokeWidth={3} className="text-red" />
                   {feature}
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-3xl bg-linear-to-br from-navy to-navy-950 p-6 text-white shadow-lift">
+          <div className="border-t-2 border-navy pt-5">
             <dl className="grid grid-cols-2 gap-5">
               <div>
-                <dt className="text-xs text-white/60">Lotes disponibles</dt>
-                <dd className="font-display text-3xl font-extrabold">
+                <dt className="text-sm text-muted">Lotes disponibles</dt>
+                <dd className="font-display text-3xl font-bold text-navy">
                   {figures.available}
-                  <span className="text-base font-semibold text-white/50"> / {figures.total}</span>
+                  <span className="text-base font-semibold text-muted"> de {figures.total}</span>
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-white/60">Desde</dt>
-                <dd className="whitespace-nowrap font-display text-3xl font-extrabold">{figures.priceFrom ? formatBob(figures.priceFrom) : figures.total ? 'Agotado' : 'Próximamente'}</dd>
+                <dt className="text-sm text-muted">Desde</dt>
+                <dd className="whitespace-nowrap font-display text-3xl font-bold text-navy">{figures.priceFrom ? formatBob(figures.priceFrom) : figures.total ? 'Agotado' : 'Próximamente'}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-sm text-sky">
-              Inicial desde {project.initialFrom} % · hasta {project.months} meses
+            <p className="mt-2 text-sm text-muted">
+              Cuota inicial desde {project.initialFrom} % · hasta {project.months} meses
             </p>
             <button type="button" onClick={() => contact({ project: project })} className="btn btn-red mt-5 w-full">
               <MessageCircle size={17} />
@@ -162,7 +166,7 @@ function ProjectView({ project }: { project: Project }) {
                 onClear={clear}
               />
               {!selected && (
-                <p className="pointer-events-none absolute left-1/2 top-3 z-10 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-full bg-navy/90 px-4 py-2 text-xs font-bold text-white shadow-soft">
+                <p className="pointer-events-none absolute left-1/2 top-3 z-10 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 rounded-md bg-navy/90 px-4 py-2 text-xs font-bold text-white shadow-soft">
                   Toca un lote para ver sus datos
                 </p>
               )}

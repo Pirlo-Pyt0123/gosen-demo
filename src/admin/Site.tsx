@@ -2,11 +2,11 @@ import { Check } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { saveBrand, useContent } from '../content'
 import type { Brand } from '../data/brand'
-import { Field, INPUT, PageTitle, Panel, TEXTAREA } from './ui'
+import { Field, ImageField, INPUT, PageTitle, Panel, TEXTAREA } from './ui'
 
 const GROUPS: { title: string; fields: [keyof Brand, string][] }[] = [
   { title: 'Marca', fields: [['prefix', 'Antes del nombre'], ['name', 'Nombre'], ['tagline', 'Lema']] },
-  { title: 'Portada', fields: [['heroStart', 'Título: inicio'], ['heroHighlight', 'Título: palabra en rojo'], ['heroEnd', 'Título: final'], ['heroText', 'Texto de portada']] },
+  { title: 'Portada', fields: [['heroStart', 'Título: inicio'], ['heroHighlight', 'Título: centro'], ['heroEnd', 'Título: final'], ['heroText', 'Texto de portada']] },
   { title: 'Contacto', fields: [['whatsapp', 'WhatsApp general, con código de país'], ['phoneLabel', 'Teléfono que se muestra'], ['email', 'Correo'], ['city', 'Ciudad'], ['schedule', 'Horario']] },
 ]
 
@@ -41,6 +41,11 @@ export default function Site() {
                   </Field>
                 </div>
               ))}
+              {group.title === 'Portada' && (
+                <div className="sm:col-span-2">
+                  <ImageField label="Foto de la portada" value={draft.heroImage} onChange={(image) => change('heroImage', image)} />
+                </div>
+              )}
             </div>
           </Panel>
         ))}

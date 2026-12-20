@@ -40,7 +40,7 @@ export function ContactProvider({ children }: { children: ReactNode }) {
                   Habla con un asesor
                 </h2>
               </div>
-              <button type="button" aria-label="Cerrar" onClick={() => dialog.current?.close()} className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full bg-snow text-muted transition hover:bg-line hover:text-navy">
+              <button type="button" aria-label="Cerrar" onClick={() => dialog.current?.close()} className="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-md bg-snow text-muted transition hover:bg-line hover:text-navy">
                 <X size={18} />
               </button>
             </div>
@@ -75,7 +75,7 @@ export function ContactProvider({ children }: { children: ReactNode }) {
                       <span className="block truncate text-sm font-bold text-navy">{advisor.name}</span>
                       <span className="block truncate text-xs text-muted">{advisor.specialty}</span>
                     </span>
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#e6f8ee] text-[#128c4a] transition group-hover:bg-[#1fae5b] group-hover:text-white">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-[#e6f8ee] text-[#128c4a] transition group-hover:bg-[#1fae5b] group-hover:text-white">
                       <MessageCircle size={18} />
                     </span>
                   </a>

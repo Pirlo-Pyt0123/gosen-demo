@@ -9,7 +9,7 @@ export function Footer() {
   const projects = useProjects()
   return (
     <footer className="bg-navy-950 text-white">
-      <div className="h-1.5 bg-linear-to-r from-blue via-white to-red" />
+      <div className="h-1 bg-red" />
       <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Logo light />
