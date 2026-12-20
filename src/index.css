@@ -1,0 +1,112 @@
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "tailwindcss";
+
+/* Paleta tomada del logo: azul marino, azul, celeste, rojo y blancos. */
+@theme {
+  --color-navy-950: #061634;
+  --color-navy: #0b326a;
+  --color-blue: #1256a8;
+  --color-sky: #8cbbdf;
+  --color-sky-soft: #e8f2fb;
+  --color-red: #d6333c;
+  --color-red-dark: #b0222b;
+  --color-red-soft: #fdecee;
+  --color-snow: #f5f8fc;
+  --color-line: #e1e8f3;
+  --color-ink: #16233d;
+  --color-muted: #5b6b87;
+
+  --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(11 50 106 / 0.05), 0 12px 32px -12px rgb(11 50 106 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(11 50 106 / 0.06), 0 30px 60px -20px rgb(11 50 106 / 0.32);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display tracking-tight;
+}
+
+::selection {
+  @apply bg-red text-white;
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue;
+  }
+
+  .btn-red {
+    @apply bg-linear-to-b from-[#e4474f] to-red-dark text-white shadow-[0_10px_24px_-8px_rgb(214_51_60/0.65)] hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-10px_rgb(214_51_60/0.7)];
+  }
+
+  .btn-line {
+    @apply border border-navy/15 bg-white text-navy shadow-xs hover:-translate-y-0.5 hover:border-blue/40 hover:shadow-soft;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] text-red;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-0.5 w-7 rounded-full bg-red;
+  }
+}
+
+/* Aparición al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@keyframes lot-in {
+  from { opacity: 0; }
+}
+
+.spin-slow { animation: spin-slow 28s linear infinite; }
+.float { animation: float 6s ease-in-out infinite; }
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.lot-in { animation: lot-in 0.6s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
